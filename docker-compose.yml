@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    environment:
+      # Assuming your frontend needs to know the backend URL
+      # You might need to adjust this based on how your frontend expects the backend URL
+      - VITE_BACKEND_URL=http://backend:3001
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "3001:3001"
+    environment:
+      # Add any environment variables your backend needs, e.g., for database connections or API keys
+      # For example, if your backend needs an OpenAI API key:
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # For this project, it seems the backend is a dummy server, so no specific keys are needed here.
+      - NODE_ENV=production
+
+

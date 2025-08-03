@@ -1,0 +1,16 @@
+{
+  "name": "safaricom-debt-intelligence-backend",
+  "version": "1.0.0",
+  "description": "Dummy backend for Safaricom Debt Intelligence app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+
